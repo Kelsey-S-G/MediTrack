@@ -10,6 +10,7 @@ import 'services/notification_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/main_shell.dart';
 import 'screens/auth/landing_screen.dart';
+import 'services/supabase_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +33,8 @@ void main() async {
 
   await NotificationService.instance.init();
   await NotificationService.instance.requestPermissions();
+
+  await SupabaseService.instance.init();
 
   runApp(const MediTrackApp());
 }

@@ -1,10 +1,11 @@
+// lib/models/patient_model.dart
 class Patient {
   final String id;
   final String firstName;
   final String lastName;
   final String phoneNumber;
   final String email;
-  final String dateOfBirth;
+  final String dateOfBirth;   // DD/MM/YYYY
   final String gender;
   final String bloodGroup;
   final String emergencyContact;
@@ -26,7 +27,8 @@ class Patient {
   });
 
   String get fullName => '$firstName $lastName';
-  String get initials => '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}';
+  String get initials =>
+      '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}';
 
   factory Patient.empty() => Patient(
         id: '',
@@ -56,17 +58,17 @@ class Patient {
       };
 
   factory Patient.fromJson(Map<String, dynamic> json) => Patient(
-        id: json['id'],
-        firstName: json['firstName'],
-        lastName: json['lastName'],
-        phoneNumber: json['phoneNumber'],
-        email: json['email'],
-        dateOfBirth: json['dateOfBirth'],
-        gender: json['gender'],
-        bloodGroup: json['bloodGroup'],
-        emergencyContact: json['emergencyContact'],
-        profileImagePath: json['profileImagePath'],
-        createdAt: DateTime.parse(json['createdAt']),
+        id: json['id'] as String,
+        firstName: json['firstName'] as String,
+        lastName: json['lastName'] as String,
+        phoneNumber: json['phoneNumber'] as String,
+        email: json['email'] as String,
+        dateOfBirth: json['dateOfBirth'] as String,
+        gender: json['gender'] as String,
+        bloodGroup: json['bloodGroup'] as String,
+        emergencyContact: json['emergencyContact'] as String,
+        profileImagePath: json['profileImagePath'] as String?,
+        createdAt: DateTime.parse(json['createdAt'] as String),
       );
 
   Patient copyWith({
